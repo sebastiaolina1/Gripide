@@ -10,5 +10,5 @@ var gun4 = 0
 var gun5 = 0
 var gun6 = 0
 var time = 30
-
+var inflação = 1
 var wave = 1

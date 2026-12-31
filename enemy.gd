@@ -14,7 +14,8 @@ func dano(h):
 	vida -= h
 	if vida <= 0:
 		var dropado = drop.instantiate()
-		get_tree().current_scene.add_child(dropado)
+		get_tree().current_scene.add_child.call_deferred(dropado)
+		$CollisionShape2D.set_deferred("disabled", true)
 		dropado.global_position = global_position
 		get_tree().current_scene.get_node("GAME").get_node("hit").play()
 		queue_free()

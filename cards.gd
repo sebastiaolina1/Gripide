@@ -1,9 +1,10 @@
 extends Node2D
 #wepon, level
-var one = 11
+var one = 21
 var two = 11
 var tree = 11
 var four = 11
+var cards = [11,21]
 @export var sound_buy : AudioStreamPlayer2D
 @onready var slots : Node2D= get_parent().get_node("slots")
 func _process(delta):
@@ -23,18 +24,46 @@ func _process(delta):
 		$"1/Pistol".show()
 	else:
 		$"1/Pistol".hide()
-
-
-func one_pressed():
-	print("BOTAO CLICADO")
-
-	if one == 11:
-		if Global.coin >= 30 && slots.lotado() == false:
-			slots.add(11)
-			Global.coin -= 30
-			sound_buy.play()
 	if one == 21:
-		if Global.coin >= 45 && slots.lotado() == false:
-			slots.add(21)
-			Global.coin -= 45
+		$"1/Guns".show()
+	else:
+		$"1/Guns".hide()
+	if two == 11:
+		$"2/Pistol".show()
+	else:
+		$"2/Pistol".hide()
+	if two == 21:
+		$"2/Guns".show()
+	else:
+		$"2/Guns".hide()
+
+func _ready() -> void:
+	one = cards.pick_random()
+func one_pressed():
+	if one == 11:
+		if Global.coin >= int(30*Global.inflação) && slots.lotado() == false:
+			slots.add(11)
+			Global.coin -= int(30*Global.inflação)
 			sound_buy.play()
+			one = cards.pick_random()
+	if one == 21:
+		if Global.coin >= int(45*Global.inflação) && slots.lotado() == false:
+			slots.add(21)
+			Global.coin -= int(45*Global.inflação)
+			sound_buy.play()
+			one = cards.pick_random()
+
+func two_pressed():
+	print("macarena")
+	if two == 11:
+		if Global.coin >= int(30*Global.inflação) && slots.lotado() == false:
+			slots.add(11)
+			Global.coin -= int(30*Global.inflação)
+			sound_buy.play()
+			two = cards.pick_random()
+	if two == 21:
+		if Global.coin >= int(45*Global.inflação) && slots.lotado() == false:
+			slots.add(21)
+			Global.coin -= int(45*Global.inflação)
+			sound_buy.play()
+			two = cards.pick_random()

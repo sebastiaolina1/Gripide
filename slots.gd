@@ -45,7 +45,7 @@ func add(h):
 		elif Global.gun5 == 0:
 			Global.gun5 = 21
 		else:
-			Global.gun6 = 11
+			Global.gun6 = 21
 func _process(_delta: float) -> void:
 	if Global.gun1 == 11:
 		wepon11.show()

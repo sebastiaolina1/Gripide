@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var SPEED = 150.0
+var SPEED = 200.0
 @export var tempo :Label
 @export var wave : Label
 @export var dinheiro : Label
@@ -19,6 +19,7 @@ func out():
 	vida = 100
 	position = Vector2(600,300)
 	get_parent().get_parent().get_node("MENU").show()
+	get_parent().get_parent().get_node("MENU").start()
 	get_parent().hide()
 	get_parent().get_parent().get_node("MENU").process_mode = PROCESS_MODE_INHERIT
 	get_parent().process_mode = PROCESS_MODE_DISABLED
@@ -26,7 +27,7 @@ func _ready():
 	canvas.show()
 	wave.text = str(int(wave.text)+1)
 	Global.time *=1.5
-	Global.rate *=0.5
+	Global.rate *=0.70
 	dinheiro.text = str(Global.coin)
 func _physics_process(delta: float) -> void:
 	if vida <=0:

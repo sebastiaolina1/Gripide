@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://dwi5hr4moj7p" path="res://ASSETS/universfield-gunshot-352466.mp3" id="8_4c57u"]
 [ext_resource type="Script" uid="uid://waxnlvkaxdfq" path="res://two.gd" id="9_d13ii"]
 [ext_resource type="Script" uid="uid://2an1vbhjpc0x" path="res://pistol2.gd" id="10_1u8w0"]
+[ext_resource type="Script" uid="uid://dql5fk7ye3pch" path="res://smg.gd" id="10_4k2k6"]
 [ext_resource type="Script" uid="uid://dts5gvbrv5ddi" path="res://tree.gd" id="11_a6jrf"]
 [ext_resource type="AudioStream" uid="uid://bbls7pvjpm13x" path="res://ASSETS/universfield-punch-04-383965.mp3" id="11_efxa6"]
 [ext_resource type="Script" uid="uid://cvh378mlxnxdd" path="res://canvas_layer.gd" id="11_vivmo"]
@@ -19,20 +20,27 @@
 [ext_resource type="AudioStream" uid="uid://dukqglxaiog2h" path="res://ASSETS/chisper-cartoon-pop-645322.mp3" id="12_dg77c"]
 [ext_resource type="Script" uid="uid://bodu7xxbh33wi" path="res://pistol3.gd" id="12_seu75"]
 [ext_resource type="Script" uid="uid://d6tnkqsouxyd" path="res://for.gd" id="12_xuqvo"]
+[ext_resource type="Script" uid="uid://dq41tkky43n4m" path="res://smg2.gd" id="13_0rl1p"]
 [ext_resource type="Script" uid="uid://2ec2745vjxrr" path="res://five.gd" id="13_qsp4k"]
 [ext_resource type="Texture2D" uid="uid://3dg0phijri3i" path="res://ASSETS/MENU.png" id="13_ycdy4"]
 [ext_resource type="Script" uid="uid://cug1xvao2a318" path="res://pistol4.gd" id="14_htxhm"]
 [ext_resource type="Script" uid="uid://bmx1amtovkfr5" path="res://six.gd" id="14_kq58d"]
 [ext_resource type="Script" uid="uid://dopn15qupfy26" path="res://menu.gd" id="15_2cqfq"]
+[ext_resource type="Script" uid="uid://dl6wcbwy5xme0" path="res://smg3.gd" id="16_facbu"]
 [ext_resource type="Script" uid="uid://dwmmyn02l046v" path="res://pistol5.gd" id="16_jq2sk"]
 [ext_resource type="Texture2D" uid="uid://h4qq7v4wkf1a" path="res://ASSETS/cinza.png" id="17_yaehf"]
 [ext_resource type="Script" uid="uid://c5g0p78pdks2x" path="res://pistol6.gd" id="18_4k2k6"]
 [ext_resource type="Texture2D" uid="uid://dmdwel3g6vi81" path="res://ASSETS/card green.png" id="18_074og"]
 [ext_resource type="Script" uid="uid://bjwedn763i8lj" path="res://cards.gd" id="18_cegan"]
+[ext_resource type="Script" uid="uid://li2wicw1y6mv" path="res://smg4.gd" id="19_b1qrp"]
 [ext_resource type="Script" uid="uid://bvgxwyl241w2s" path="res://slots.gd" id="20_getpj"]
+[ext_resource type="Script" uid="uid://5sgqqowfp0d" path="res://smg5.gd" id="22_b1qrp"]
+[ext_resource type="Script" uid="uid://hhfsbrdgls7f" path="res://smg6.gd" id="25_come4"]
 [ext_resource type="Texture2D" uid="uid://whoddybhiw06" path="res://ASSETS/guns.png" id="30_jq2sk"]
 [ext_resource type="Texture2D" uid="uid://kqjoiljm2b68" path="res://ASSETS/slot new.png" id="31_htxhm"]
 [ext_resource type="Texture2D" uid="uid://c08dhbkmcg7hx" path="res://ASSETS/fundo skills.png" id="32_jq2sk"]
+[ext_resource type="Script" uid="uid://kdnibsbkiiic" path="res://pistol_card1.gd" id="37_h8e4i"]
+[ext_resource type="Script" uid="uid://cgfejjt7v6l4d" path="res://guns_card1.gd" id="38_4lmeg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(1205, 33)
@@ -64,7 +72,6 @@ font_size = 50
 [node name="MAIN" type="Node2D" unique_id=1348050250]
 
 [node name="GAME" type="Node2D" parent="." unique_id=779982822]
-visible = false
 
 [node name="MAP" type="Node2D" parent="GAME" unique_id=1786758612]
 
@@ -132,6 +139,20 @@ position = Vector2(115.73571, -38.58294)
 [node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/one/pistol" unique_id=1828806431]
 stream = ExtResource("8_4c57u")
 
+[node name="smg" type="Sprite2D" parent="GAME/Player/guns/one" unique_id=1194141798]
+position = Vector2(12.999971, -6)
+scale = Vector2(0.29341894, 0.2422865)
+texture = ExtResource("30_jq2sk")
+flip_h = true
+script = ExtResource("10_4k2k6")
+bullet = ExtResource("7_kek77")
+
+[node name="spawn" type="Node2D" parent="GAME/Player/guns/one/smg" unique_id=702400810]
+position = Vector2(115.87529, -16.509426)
+
+[node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/one/smg" unique_id=478788486]
+stream = ExtResource("8_4c57u")
+
 [node name="two" type="Node2D" parent="GAME/Player/guns" unique_id=2071600355]
 position = Vector2(-59, 4)
 script = ExtResource("9_d13ii")
@@ -149,6 +170,20 @@ sound_tiro = NodePath("tiro")
 position = Vector2(115.73571, -38.58294)
 
 [node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/two/pistol" unique_id=156829229]
+stream = ExtResource("8_4c57u")
+
+[node name="smg" type="Sprite2D" parent="GAME/Player/guns/two" unique_id=2014792577]
+position = Vector2(12.999971, -6)
+scale = Vector2(0.29341894, 0.2422865)
+texture = ExtResource("30_jq2sk")
+flip_h = true
+script = ExtResource("13_0rl1p")
+bullet = ExtResource("7_kek77")
+
+[node name="spawn" type="Node2D" parent="GAME/Player/guns/two/smg" unique_id=863308108]
+position = Vector2(115.87529, -16.509426)
+
+[node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/two/smg" unique_id=1536843716]
 stream = ExtResource("8_4c57u")
 
 [node name="tree" type="Node2D" parent="GAME/Player/guns" unique_id=1626990712]
@@ -170,6 +205,20 @@ position = Vector2(115.73571, -38.58294)
 [node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/tree/pistol" unique_id=596431219]
 stream = ExtResource("8_4c57u")
 
+[node name="smg" type="Sprite2D" parent="GAME/Player/guns/tree" unique_id=1838971827]
+position = Vector2(12.999971, -6)
+scale = Vector2(0.29341894, 0.2422865)
+texture = ExtResource("30_jq2sk")
+flip_h = true
+script = ExtResource("16_facbu")
+bullet = ExtResource("7_kek77")
+
+[node name="spawn" type="Node2D" parent="GAME/Player/guns/tree/smg" unique_id=1046618632]
+position = Vector2(115.87529, -16.509426)
+
+[node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/tree/smg" unique_id=1218700220]
+stream = ExtResource("8_4c57u")
+
 [node name="for" type="Node2D" parent="GAME/Player/guns" unique_id=455893896]
 position = Vector2(-19, 56)
 script = ExtResource("12_xuqvo")
@@ -187,6 +236,20 @@ sound_tiro = NodePath("tiro")
 position = Vector2(115.73571, -38.58294)
 
 [node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/for/pistol" unique_id=1709664797]
+stream = ExtResource("8_4c57u")
+
+[node name="smg" type="Sprite2D" parent="GAME/Player/guns/for" unique_id=1517508072]
+position = Vector2(12.999971, -6)
+scale = Vector2(0.29341894, 0.2422865)
+texture = ExtResource("30_jq2sk")
+flip_h = true
+script = ExtResource("19_b1qrp")
+bullet = ExtResource("7_kek77")
+
+[node name="spawn" type="Node2D" parent="GAME/Player/guns/for/smg" unique_id=962643110]
+position = Vector2(115.87529, -16.509426)
+
+[node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/for/smg" unique_id=1475059206]
 stream = ExtResource("8_4c57u")
 
 [node name="five" type="Node2D" parent="GAME/Player/guns" unique_id=938811477]
@@ -208,6 +271,20 @@ position = Vector2(115.73571, -38.58294)
 [node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/five/pistol" unique_id=1948613506]
 stream = ExtResource("8_4c57u")
 
+[node name="smg" type="Sprite2D" parent="GAME/Player/guns/five" unique_id=1888910274]
+position = Vector2(12.999971, -6)
+scale = Vector2(0.29341894, 0.2422865)
+texture = ExtResource("30_jq2sk")
+flip_h = true
+script = ExtResource("22_b1qrp")
+bullet = ExtResource("7_kek77")
+
+[node name="spawn" type="Node2D" parent="GAME/Player/guns/five/smg" unique_id=1187195000]
+position = Vector2(115.87529, -16.509426)
+
+[node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/five/smg" unique_id=1134364241]
+stream = ExtResource("8_4c57u")
+
 [node name="six" type="Node2D" parent="GAME/Player/guns" unique_id=514109855]
 position = Vector2(35, 37)
 script = ExtResource("14_kq58d")
@@ -225,6 +302,20 @@ sound_tiro = NodePath("tiro")
 position = Vector2(115.73571, -38.58294)
 
 [node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/six/pistol" unique_id=345253001]
+stream = ExtResource("8_4c57u")
+
+[node name="smg" type="Sprite2D" parent="GAME/Player/guns/six" unique_id=440699233]
+position = Vector2(12.999971, -6)
+scale = Vector2(0.29341894, 0.2422865)
+texture = ExtResource("30_jq2sk")
+flip_h = true
+script = ExtResource("25_come4")
+bullet = ExtResource("7_kek77")
+
+[node name="spawn" type="Node2D" parent="GAME/Player/guns/six/smg" unique_id=1267862356]
+position = Vector2(115.87529, -16.509426)
+
+[node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/six/smg" unique_id=581254760]
 stream = ExtResource("8_4c57u")
 
 [node name="spawner" type="Node2D" parent="GAME" unique_id=175850162]
@@ -281,6 +372,7 @@ stream = ExtResource("12_dg77c")
 volume_db = 10.0
 
 [node name="MENU" type="Node2D" parent="." unique_id=2037700603 node_paths=PackedStringArray("coins")]
+visible = false
 script = ExtResource("15_2cqfq")
 coins = NodePath("coins/coinss")
 
@@ -346,6 +438,7 @@ flat = true
 [node name="Pistol" type="Node2D" parent="MENU/cards/1" unique_id=374866881]
 visible = false
 position = Vector2(9, 93)
+script = ExtResource("37_h8e4i")
 
 [node name="icone" type="Sprite2D" parent="MENU/cards/1/Pistol" unique_id=1972295217]
 position = Vector2(34, 44.999996)
@@ -379,7 +472,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Guns" type="Node2D" parent="MENU/cards/1" unique_id=250038738]
+visible = false
 position = Vector2(14, 94)
+script = ExtResource("38_4lmeg")
 
 [node name="icone" type="Sprite2D" parent="MENU/cards/1/Guns" unique_id=1563378089]
 position = Vector2(34, 44.999996)
@@ -440,6 +535,7 @@ flat = true
 [node name="Pistol" type="Node2D" parent="MENU/cards/2" unique_id=1631117089]
 visible = false
 position = Vector2(9, 93)
+script = ExtResource("37_h8e4i")
 
 [node name="icone" type="Sprite2D" parent="MENU/cards/2/Pistol" unique_id=726936770]
 position = Vector2(34, 44.999996)
@@ -468,6 +564,42 @@ offset_right = 195.0
 offset_bottom = 302.0
 scale = Vector2(0.5, 0.5)
 text = "30"
+label_settings = SubResource("LabelSettings_cegan")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Guns" type="Node2D" parent="MENU/cards/2" unique_id=1341806177]
+visible = false
+position = Vector2(14, 94)
+script = ExtResource("38_4lmeg")
+
+[node name="icone" type="Sprite2D" parent="MENU/cards/2/Guns" unique_id=2040128620]
+position = Vector2(34, 44.999996)
+rotation = 0.79484606
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("30_jq2sk")
+
+[node name="coin" type="Sprite2D" parent="MENU/cards/2/Guns" unique_id=1436155348]
+position = Vector2(121, 250)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_w48qg")
+
+[node name="name" type="Label" parent="MENU/cards/2/Guns" unique_id=789696655]
+offset_left = 106.0
+offset_top = 12.0
+offset_right = 207.0
+offset_bottom = 54.0
+scale = Vector2(0.5, 0.5)
+text = "SMG"
+label_settings = SubResource("LabelSettings_vxm7s")
+
+[node name="cust" type="Label" parent="MENU/cards/2/Guns" unique_id=1510286964]
+offset_left = 138.0
+offset_top = 233.0
+offset_right = 195.0
+offset_bottom = 302.0
+scale = Vector2(0.5, 0.5)
+text = "45"
 label_settings = SubResource("LabelSettings_cegan")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -607,7 +739,6 @@ scale = Vector2(0.35, 0.35)
 texture = ExtResource("31_htxhm")
 
 [node name="1" type="Sprite2D" parent="MENU/slots/SLOT1" unique_id=1312107462]
-visible = false
 position = Vector2(-34.285717, 2.4489555)
 rotation = 0.7363797
 scale = Vector2(1.7, 1.7)
@@ -625,12 +756,6 @@ position = Vector2(228, 502)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("31_htxhm")
 
-[node name="1" type="Sprite2D" parent="MENU/slots/SLOT2" unique_id=756766826]
-visible = false
-position = Vector2(-20, 2.8571436)
-rotation = 0.7363797
-texture = ExtResource("5_272bh")
-
 [node name="2" type="Sprite2D" parent="MENU/slots/SLOT2" unique_id=441506012]
 visible = false
 position = Vector2(-6.530587, 6.530587)
@@ -638,16 +763,16 @@ rotation = 0.7363797
 scale = Vector2(2.2, 2.2)
 texture = ExtResource("30_jq2sk")
 
+[node name="1" type="Sprite2D" parent="MENU/slots/SLOT2" unique_id=1985306749]
+position = Vector2(-34.285717, 2.4489555)
+rotation = 0.7363797
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("5_272bh")
+
 [node name="SLOT3" type="Sprite2D" parent="MENU/slots" unique_id=1098659365]
 position = Vector2(373, 502)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("31_htxhm")
-
-[node name="1" type="Sprite2D" parent="MENU/slots/SLOT3" unique_id=1596847472]
-visible = false
-position = Vector2(-20, 2.8571436)
-rotation = 0.7363797
-texture = ExtResource("5_272bh")
 
 [node name="2" type="Sprite2D" parent="MENU/slots/SLOT3" unique_id=1456144734]
 visible = false
@@ -656,16 +781,16 @@ rotation = 0.7363797
 scale = Vector2(2.2, 2.2)
 texture = ExtResource("30_jq2sk")
 
+[node name="1" type="Sprite2D" parent="MENU/slots/SLOT3" unique_id=618016107]
+position = Vector2(-34.285717, 2.4489555)
+rotation = 0.7363797
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("5_272bh")
+
 [node name="SLOT4" type="Sprite2D" parent="MENU/slots" unique_id=2033310767]
 position = Vector2(518, 502)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("31_htxhm")
-
-[node name="1" type="Sprite2D" parent="MENU/slots/SLOT4" unique_id=611546723]
-visible = false
-position = Vector2(-20, 2.8571436)
-rotation = 0.7363797
-texture = ExtResource("5_272bh")
 
 [node name="2" type="Sprite2D" parent="MENU/slots/SLOT4" unique_id=1493511732]
 visible = false
@@ -674,16 +799,16 @@ rotation = 0.7363797
 scale = Vector2(2.2, 2.2)
 texture = ExtResource("30_jq2sk")
 
+[node name="1" type="Sprite2D" parent="MENU/slots/SLOT4" unique_id=1838085231]
+position = Vector2(-34.285717, 2.4489555)
+rotation = 0.7363797
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("5_272bh")
+
 [node name="SLOT5" type="Sprite2D" parent="MENU/slots" unique_id=444328530]
 position = Vector2(663, 502)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("31_htxhm")
-
-[node name="1" type="Sprite2D" parent="MENU/slots/SLOT5" unique_id=1539368947]
-visible = false
-position = Vector2(-20, 2.8571436)
-rotation = 0.7363797
-texture = ExtResource("5_272bh")
 
 [node name="2" type="Sprite2D" parent="MENU/slots/SLOT5" unique_id=584728285]
 visible = false
@@ -692,16 +817,16 @@ rotation = 0.7363797
 scale = Vector2(2.2, 2.2)
 texture = ExtResource("30_jq2sk")
 
+[node name="1" type="Sprite2D" parent="MENU/slots/SLOT5" unique_id=378139988]
+position = Vector2(-34.285717, 2.4489555)
+rotation = 0.7363797
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("5_272bh")
+
 [node name="SLOT6" type="Sprite2D" parent="MENU/slots" unique_id=710849761]
 position = Vector2(809.99994, 502.85715)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("31_htxhm")
-
-[node name="1" type="Sprite2D" parent="MENU/slots/SLOT6" unique_id=1666850853]
-visible = false
-position = Vector2(-20, 2.8571436)
-rotation = 0.7363797
-texture = ExtResource("5_272bh")
 
 [node name="2" type="Sprite2D" parent="MENU/slots/SLOT6" unique_id=338519978]
 visible = false
@@ -709,6 +834,12 @@ position = Vector2(-1.6326399, 2.448954)
 rotation = 0.7363797
 scale = Vector2(2.2, 2.2)
 texture = ExtResource("30_jq2sk")
+
+[node name="1" type="Sprite2D" parent="MENU/slots/SLOT6" unique_id=967575150]
+position = Vector2(-34.285717, 2.4489555)
+rotation = 0.7363797
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("5_272bh")
 
 [node name="Button" type="Button" parent="MENU" unique_id=1154346772]
 offset_left = 947.0
@@ -724,4 +855,5 @@ scale = Vector2(0.84999985, 0.91666657)
 texture = ExtResource("32_jq2sk")
 
 [connection signal="pressed" from="MENU/cards/1/Button" to="MENU/cards" method="one_pressed"]
+[connection signal="pressed" from="MENU/cards/2/Button" to="MENU/cards" method="two_pressed"]
 [connection signal="pressed" from="MENU/Button" to="MENU" method="OUT"]
