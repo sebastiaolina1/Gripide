@@ -9,14 +9,14 @@ func _ready() -> void:
 	pass # Replace with function body.
 var can = true
 func shoot():
-	if can:
+	if can && Global.gun1 == 1:
 		can = false
 		var bala = null
 		bala = bullet.instantiate()
-		add_child(bala)
+		get_parent().get_parent().get_parent().get_parent().add_child(bala)
 		bala.dano = 20
 		bala.atravessa = false
-		bala.scale *= 3
+		bala.scale*=0.75
 		bala.global_position = spawn.global_position
 		bala.global_rotation = spawn.global_rotation
 		sound_tiro.play()

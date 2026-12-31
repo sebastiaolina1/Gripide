@@ -6,9 +6,12 @@ func _ready() -> void:
 	spawn()
 
 func spawn():
-	while true:
+	var player = get_tree().get_first_node_in_group("player")
+	while true and process_mode == Node.PROCESS_MODE_INHERIT:
 		var novo_inimigo = inimigo.instantiate()
 		var x = randi_range(50,1100)
+		while abs(x-player.global_position.x)<150:
+			x = randi_range(50,1100)
 		var y = randi_range(50, 700)
 		novo_inimigo.position = Vector2(x,y)
 		get_parent().add_child(novo_inimigo)
