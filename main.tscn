@@ -17,9 +17,13 @@
 [ext_resource type="AudioStream" uid="uid://bbls7pvjpm13x" path="res://ASSETS/universfield-punch-04-383965.mp3" id="11_efxa6"]
 [ext_resource type="Script" uid="uid://cvh378mlxnxdd" path="res://canvas_layer.gd" id="11_vivmo"]
 [ext_resource type="Texture2D" uid="uid://btycwbemc7qvf" path="res://ASSETS/coin.png" id="11_w48qg"]
+[ext_resource type="Script" uid="uid://4we31pujldy1" path="res://bow.gd" id="11_wnkbs"]
+[ext_resource type="PackedScene" uid="uid://cujo3wllmn6mx" path="res://arrow.tscn" id="12_abqjc"]
 [ext_resource type="AudioStream" uid="uid://dukqglxaiog2h" path="res://ASSETS/chisper-cartoon-pop-645322.mp3" id="12_dg77c"]
+[ext_resource type="AudioStream" uid="uid://eoocbgmxg2n5" path="res://ASSETS/freesound_community-crossbow-firing-95020.mp3" id="12_f6a44"]
 [ext_resource type="Script" uid="uid://bodu7xxbh33wi" path="res://pistol3.gd" id="12_seu75"]
 [ext_resource type="Script" uid="uid://d6tnkqsouxyd" path="res://for.gd" id="12_xuqvo"]
+[ext_resource type="Texture2D" uid="uid://cfpdug5u4bn88" path="res://ASSETS/arco.png" id="13_0cbny"]
 [ext_resource type="Script" uid="uid://dq41tkky43n4m" path="res://smg2.gd" id="13_0rl1p"]
 [ext_resource type="Script" uid="uid://2ec2745vjxrr" path="res://five.gd" id="13_qsp4k"]
 [ext_resource type="Texture2D" uid="uid://3dg0phijri3i" path="res://ASSETS/MENU.png" id="13_ycdy4"]
@@ -33,14 +37,22 @@
 [ext_resource type="Texture2D" uid="uid://dmdwel3g6vi81" path="res://ASSETS/card green.png" id="18_074og"]
 [ext_resource type="Script" uid="uid://bjwedn763i8lj" path="res://cards.gd" id="18_cegan"]
 [ext_resource type="Script" uid="uid://li2wicw1y6mv" path="res://smg4.gd" id="19_b1qrp"]
+[ext_resource type="Script" uid="uid://bi0r4jhtp2c1l" path="res://bow2.gd" id="19_blkrb"]
 [ext_resource type="Script" uid="uid://bvgxwyl241w2s" path="res://slots.gd" id="20_getpj"]
 [ext_resource type="Script" uid="uid://5sgqqowfp0d" path="res://smg5.gd" id="22_b1qrp"]
+[ext_resource type="Script" uid="uid://tge76cc7qbpk" path="res://bow3.gd" id="23_abqjc"]
 [ext_resource type="Script" uid="uid://hhfsbrdgls7f" path="res://smg6.gd" id="25_come4"]
+[ext_resource type="Script" uid="uid://bty8ikgi5yoj3" path="res://bow4.gd" id="27_6iyjs"]
 [ext_resource type="Texture2D" uid="uid://whoddybhiw06" path="res://ASSETS/guns.png" id="30_jq2sk"]
+[ext_resource type="Script" uid="uid://diiww7q5dmxij" path="res://bow5.gd" id="31_4w656"]
 [ext_resource type="Texture2D" uid="uid://kqjoiljm2b68" path="res://ASSETS/slot new.png" id="31_htxhm"]
 [ext_resource type="Texture2D" uid="uid://c08dhbkmcg7hx" path="res://ASSETS/fundo skills.png" id="32_jq2sk"]
+[ext_resource type="Script" uid="uid://dyyx4eoj5lrkn" path="res://bow6.gd" id="35_e71vb"]
 [ext_resource type="Script" uid="uid://kdnibsbkiiic" path="res://pistol_card1.gd" id="37_h8e4i"]
 [ext_resource type="Script" uid="uid://cgfejjt7v6l4d" path="res://guns_card1.gd" id="38_4lmeg"]
+[ext_resource type="Texture2D" uid="uid://622quqbkujf0" path="res://ASSETS/arco carregado.png" id="39_d2t1y"]
+[ext_resource type="Script" uid="uid://c2mmfbrys2e1u" path="res://bow_card1.gd" id="39_gngh3"]
+[ext_resource type="Texture2D" uid="uid://dgqway8csp6ej" path="res://ASSETS/flecha.png" id="40_gngh3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(1205, 33)
@@ -68,6 +80,12 @@ font_size = 30
 
 [sub_resource type="LabelSettings" id="LabelSettings_cegan"]
 font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_4lmeg"]
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_0n3wm"]
+font_size = 40
 
 [node name="MAIN" type="Node2D" unique_id=1348050250]
 
@@ -121,7 +139,7 @@ texture = ExtResource("2_h2yge")
 [node name="guns" type="Node2D" parent="GAME/Player" unique_id=1896696195]
 
 [node name="one" type="Node2D" parent="GAME/Player/guns" unique_id=763848056]
-position = Vector2(64, 4)
+position = Vector2(57, 3)
 script = ExtResource("4_1bvp3")
 
 [node name="pistol" type="Sprite2D" parent="GAME/Player/guns/one" unique_id=476770293 node_paths=PackedStringArray("sound_tiro")]
@@ -153,8 +171,30 @@ position = Vector2(115.87529, -16.509426)
 [node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/one/smg" unique_id=478788486]
 stream = ExtResource("8_4c57u")
 
+[node name="Bow" type="Sprite2D" parent="GAME/Player/guns/one" unique_id=1541750725]
+position = Vector2(12.999971, -7)
+scale = Vector2(0.29341894, 0.2422865)
+script = ExtResource("11_wnkbs")
+arrow = ExtResource("12_abqjc")
+
+[node name="spawn" type="Node2D" parent="GAME/Player/guns/one/Bow" unique_id=1592354724]
+position = Vector2(30.672882, -4.12739)
+
+[node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/one/Bow" unique_id=324632673]
+stream = ExtResource("12_f6a44")
+
+[node name="bow" type="Sprite2D" parent="GAME/Player/guns/one/Bow" unique_id=1743145909]
+texture = ExtResource("13_0cbny")
+
+[node name="charged" type="Sprite2D" parent="GAME/Player/guns/one/Bow" unique_id=261688236]
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="GAME/Player/guns/one/Bow/charged" unique_id=1748215964]
+position = Vector2(27.26477, 8.25469)
+texture = ExtResource("40_gngh3")
+
 [node name="two" type="Node2D" parent="GAME/Player/guns" unique_id=2071600355]
-position = Vector2(-59, 4)
+position = Vector2(-67, 3)
 script = ExtResource("9_d13ii")
 
 [node name="pistol" type="Sprite2D" parent="GAME/Player/guns/two" unique_id=1381686397 node_paths=PackedStringArray("sound_tiro")]
@@ -186,8 +226,30 @@ position = Vector2(115.87529, -16.509426)
 [node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/two/smg" unique_id=1536843716]
 stream = ExtResource("8_4c57u")
 
+[node name="Bow" type="Sprite2D" parent="GAME/Player/guns/two" unique_id=992920921]
+position = Vector2(12.999971, -7)
+scale = Vector2(0.29341894, 0.2422865)
+script = ExtResource("19_blkrb")
+arrow = ExtResource("12_abqjc")
+
+[node name="spawn" type="Node2D" parent="GAME/Player/guns/two/Bow" unique_id=1256888213]
+position = Vector2(30.672882, -4.12739)
+
+[node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/two/Bow" unique_id=1706016894]
+stream = ExtResource("12_f6a44")
+
+[node name="bow" type="Sprite2D" parent="GAME/Player/guns/two/Bow" unique_id=183485353]
+texture = ExtResource("13_0cbny")
+
+[node name="charged" type="Sprite2D" parent="GAME/Player/guns/two/Bow" unique_id=1644390526]
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="GAME/Player/guns/two/Bow/charged" unique_id=139356273]
+position = Vector2(27.26477, 8.25469)
+texture = ExtResource("40_gngh3")
+
 [node name="tree" type="Node2D" parent="GAME/Player/guns" unique_id=1626990712]
-position = Vector2(22, -49)
+position = Vector2(30, -47)
 script = ExtResource("11_a6jrf")
 
 [node name="pistol" type="Sprite2D" parent="GAME/Player/guns/tree" unique_id=1016900717 node_paths=PackedStringArray("sound_tiro")]
@@ -219,8 +281,30 @@ position = Vector2(115.87529, -16.509426)
 [node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/tree/smg" unique_id=1218700220]
 stream = ExtResource("8_4c57u")
 
+[node name="Bow" type="Sprite2D" parent="GAME/Player/guns/tree" unique_id=212950481]
+position = Vector2(12.999971, -7)
+scale = Vector2(0.29341894, 0.2422865)
+script = ExtResource("23_abqjc")
+arrow = ExtResource("12_abqjc")
+
+[node name="spawn" type="Node2D" parent="GAME/Player/guns/tree/Bow" unique_id=1800312804]
+position = Vector2(30.672882, -4.12739)
+
+[node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/tree/Bow" unique_id=1184926513]
+stream = ExtResource("12_f6a44")
+
+[node name="bow" type="Sprite2D" parent="GAME/Player/guns/tree/Bow" unique_id=1371102057]
+texture = ExtResource("13_0cbny")
+
+[node name="charged" type="Sprite2D" parent="GAME/Player/guns/tree/Bow" unique_id=1207722571]
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="GAME/Player/guns/tree/Bow/charged" unique_id=535058235]
+position = Vector2(27.26477, 8.25469)
+texture = ExtResource("40_gngh3")
+
 [node name="for" type="Node2D" parent="GAME/Player/guns" unique_id=455893896]
-position = Vector2(-19, 56)
+position = Vector2(-32, 51)
 script = ExtResource("12_xuqvo")
 
 [node name="pistol" type="Sprite2D" parent="GAME/Player/guns/for" unique_id=1618636089 node_paths=PackedStringArray("sound_tiro")]
@@ -252,8 +336,30 @@ position = Vector2(115.87529, -16.509426)
 [node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/for/smg" unique_id=1475059206]
 stream = ExtResource("8_4c57u")
 
+[node name="Bow" type="Sprite2D" parent="GAME/Player/guns/for" unique_id=1945093173]
+position = Vector2(12.999971, -7)
+scale = Vector2(0.29341894, 0.2422865)
+script = ExtResource("27_6iyjs")
+arrow = ExtResource("12_abqjc")
+
+[node name="spawn" type="Node2D" parent="GAME/Player/guns/for/Bow" unique_id=896139363]
+position = Vector2(30.672882, -4.12739)
+
+[node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/for/Bow" unique_id=1669296455]
+stream = ExtResource("12_f6a44")
+
+[node name="bow" type="Sprite2D" parent="GAME/Player/guns/for/Bow" unique_id=587894419]
+texture = ExtResource("13_0cbny")
+
+[node name="charged" type="Sprite2D" parent="GAME/Player/guns/for/Bow" unique_id=1074565101]
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="GAME/Player/guns/for/Bow/charged" unique_id=549198341]
+position = Vector2(27.26477, 8.25469)
+texture = ExtResource("40_gngh3")
+
 [node name="five" type="Node2D" parent="GAME/Player/guns" unique_id=938811477]
-position = Vector2(-41, -46)
+position = Vector2(-25, -48)
 script = ExtResource("13_qsp4k")
 
 [node name="pistol" type="Sprite2D" parent="GAME/Player/guns/five" unique_id=1258723386 node_paths=PackedStringArray("sound_tiro")]
@@ -285,8 +391,30 @@ position = Vector2(115.87529, -16.509426)
 [node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/five/smg" unique_id=1134364241]
 stream = ExtResource("8_4c57u")
 
+[node name="Bow" type="Sprite2D" parent="GAME/Player/guns/five" unique_id=1848420073]
+position = Vector2(12.999971, -7)
+scale = Vector2(0.29341894, 0.2422865)
+script = ExtResource("31_4w656")
+arrow = ExtResource("12_abqjc")
+
+[node name="spawn" type="Node2D" parent="GAME/Player/guns/five/Bow" unique_id=1986308934]
+position = Vector2(30.672882, -4.12739)
+
+[node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/five/Bow" unique_id=1480356292]
+stream = ExtResource("12_f6a44")
+
+[node name="bow" type="Sprite2D" parent="GAME/Player/guns/five/Bow" unique_id=754526900]
+texture = ExtResource("13_0cbny")
+
+[node name="charged" type="Sprite2D" parent="GAME/Player/guns/five/Bow" unique_id=68774144]
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="GAME/Player/guns/five/Bow/charged" unique_id=1562336599]
+position = Vector2(27.26477, 8.25469)
+texture = ExtResource("40_gngh3")
+
 [node name="six" type="Node2D" parent="GAME/Player/guns" unique_id=514109855]
-position = Vector2(35, 37)
+position = Vector2(27, 49)
 script = ExtResource("14_kq58d")
 
 [node name="pistol" type="Sprite2D" parent="GAME/Player/guns/six" unique_id=1796738122 node_paths=PackedStringArray("sound_tiro")]
@@ -317,6 +445,32 @@ position = Vector2(115.87529, -16.509426)
 
 [node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/six/smg" unique_id=581254760]
 stream = ExtResource("8_4c57u")
+
+[node name="Bow" type="Sprite2D" parent="GAME/Player/guns/six" unique_id=1594295288]
+position = Vector2(12.999971, -7)
+scale = Vector2(0.29341894, 0.2422865)
+script = ExtResource("35_e71vb")
+arrow = ExtResource("12_abqjc")
+
+[node name="spawn" type="Node2D" parent="GAME/Player/guns/six/Bow" unique_id=1037842493]
+position = Vector2(30.672882, -4.12739)
+
+[node name="tiro" type="AudioStreamPlayer2D" parent="GAME/Player/guns/six/Bow" unique_id=69292365]
+stream = ExtResource("12_f6a44")
+
+[node name="bow" type="Sprite2D" parent="GAME/Player/guns/six/Bow" unique_id=895246839]
+texture = ExtResource("13_0cbny")
+
+[node name="charged" type="Sprite2D" parent="GAME/Player/guns/six/Bow" unique_id=411984300]
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="GAME/Player/guns/six/Bow/charged" unique_id=1948142117]
+position = Vector2(27.26477, 8.25469)
+texture = ExtResource("40_gngh3")
+
+[node name="death" type="AudioStreamPlayer2D" parent="GAME/Player" unique_id=1909625401]
+stream = ExtResource("8_4c57u")
+volume_db = 40.0
 
 [node name="spawner" type="Node2D" parent="GAME" unique_id=175850162]
 script = ExtResource("5_lquwl")
@@ -371,10 +525,11 @@ volume_db = 10.0
 stream = ExtResource("12_dg77c")
 volume_db = 10.0
 
-[node name="MENU" type="Node2D" parent="." unique_id=2037700603 node_paths=PackedStringArray("coins")]
+[node name="MENU" type="Node2D" parent="." unique_id=2037700603 node_paths=PackedStringArray("coins", "spawn")]
 visible = false
 script = ExtResource("15_2cqfq")
 coins = NodePath("coins/coinss")
+spawn = NodePath("../GAME/spawner")
 
 [node name="fundo" type="Sprite2D" parent="MENU" unique_id=1335436268]
 position = Vector2(575, 325)
@@ -471,6 +626,22 @@ label_settings = SubResource("LabelSettings_cegan")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="details" type="Label" parent="MENU/cards/1/Pistol" unique_id=1129564701]
+offset_left = 2.0
+offset_top = 94.0
+offset_right = 511.0
+offset_bottom = 555.0
+scale = Vector2(0.3, 0.3)
+text = "damaged(2x air damage):
+rate:
+dps(damaged per second):
+range:
+do bullets go through :
+Bounces:
+common
+"
+label_settings = SubResource("LabelSettings_4lmeg")
+
 [node name="Guns" type="Node2D" parent="MENU/cards/1" unique_id=250038738]
 visible = false
 position = Vector2(14, 94)
@@ -507,6 +678,82 @@ label_settings = SubResource("LabelSettings_cegan")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="details" type="Label" parent="MENU/cards/1/Guns" unique_id=44670007]
+offset_left = 2.0
+offset_top = 94.0
+offset_right = 511.0
+offset_bottom = 555.0
+scale = Vector2(0.3, 0.3)
+text = "damaged(1.5x air damage):
+rate:
+dps(damaged per second):
+range:
+do bullets go through :
+Bounces:
+common
+"
+label_settings = SubResource("LabelSettings_4lmeg")
+
+[node name="Bow" type="Node2D" parent="MENU/cards/1" unique_id=1692593697]
+visible = false
+position = Vector2(14, 94)
+script = ExtResource("39_gngh3")
+
+[node name="icone" type="Sprite2D" parent="MENU/cards/1/Bow" unique_id=1699534574]
+position = Vector2(38.000004, 44)
+rotation = -2.3635752
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="MENU/cards/1/Bow/icone" unique_id=142545386]
+position = Vector2(19.536234, -12.230529)
+rotation = 0.034462154
+scale = Vector2(0.87499994, 0.87499994)
+texture = ExtResource("40_gngh3")
+flip_v = true
+
+[node name="coin" type="Sprite2D" parent="MENU/cards/1/Bow" unique_id=1913416428]
+position = Vector2(121, 250)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_w48qg")
+
+[node name="name" type="Label" parent="MENU/cards/1/Bow" unique_id=471606561]
+offset_left = 93.0
+offset_top = 7.0
+offset_right = 194.0
+offset_bottom = 120.0
+scale = Vector2(0.5, 0.5)
+text = "BOW
+"
+label_settings = SubResource("LabelSettings_0n3wm")
+
+[node name="cust" type="Label" parent="MENU/cards/1/Bow" unique_id=2007145840]
+offset_left = 138.0
+offset_top = 233.0
+offset_right = 195.0
+offset_bottom = 302.0
+scale = Vector2(0.5, 0.5)
+text = "35"
+label_settings = SubResource("LabelSettings_cegan")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="details" type="Label" parent="MENU/cards/1/Bow" unique_id=1461982665]
+offset_left = -4.0
+offset_top = 94.0
+offset_right = 518.0
+offset_bottom = 555.0
+scale = Vector2(0.3, 0.3)
+text = "damaged(2.5x air damage):
+rate:
+dps(damaged per second):
+range:
+do bullets go through :
+Bounces:
+common
+"
+label_settings = SubResource("LabelSettings_4lmeg")
+
 [node name="2" type="Node2D" parent="MENU/cards" unique_id=986337861]
 position = Vector2(200, 0)
 
@@ -534,7 +781,7 @@ flat = true
 
 [node name="Pistol" type="Node2D" parent="MENU/cards/2" unique_id=1631117089]
 visible = false
-position = Vector2(9, 93)
+position = Vector2(10, 94)
 script = ExtResource("37_h8e4i")
 
 [node name="icone" type="Sprite2D" parent="MENU/cards/2/Pistol" unique_id=726936770]
@@ -567,6 +814,22 @@ text = "30"
 label_settings = SubResource("LabelSettings_cegan")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="details" type="Label" parent="MENU/cards/2/Pistol" unique_id=683920860]
+offset_left = 2.0
+offset_top = 94.0
+offset_right = 511.0
+offset_bottom = 555.0
+scale = Vector2(0.3, 0.3)
+text = "damaged(2x air damage):
+rate:
+dps(damaged per second):
+range:
+do bullets go through :
+Bounces:
+common
+"
+label_settings = SubResource("LabelSettings_4lmeg")
 
 [node name="Guns" type="Node2D" parent="MENU/cards/2" unique_id=1341806177]
 visible = false
@@ -604,6 +867,82 @@ label_settings = SubResource("LabelSettings_cegan")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="details" type="Label" parent="MENU/cards/2/Guns" unique_id=462205551]
+offset_left = 2.0
+offset_top = 94.0
+offset_right = 511.0
+offset_bottom = 555.0
+scale = Vector2(0.3, 0.3)
+text = "damaged(1.5x air damage):
+rate:
+dps(damaged per second):
+range:
+do bullets go through :
+Bounces:
+common
+"
+label_settings = SubResource("LabelSettings_4lmeg")
+
+[node name="Bow" type="Node2D" parent="MENU/cards/2" unique_id=905872272]
+visible = false
+position = Vector2(14, 94)
+script = ExtResource("39_gngh3")
+
+[node name="icone" type="Sprite2D" parent="MENU/cards/2/Bow" unique_id=1707821934]
+position = Vector2(38.000004, 44)
+rotation = -2.3635752
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="MENU/cards/2/Bow/icone" unique_id=1367573248]
+position = Vector2(19.536234, -12.230529)
+rotation = 0.034462154
+scale = Vector2(0.87499994, 0.87499994)
+texture = ExtResource("40_gngh3")
+flip_v = true
+
+[node name="coin" type="Sprite2D" parent="MENU/cards/2/Bow" unique_id=1719282450]
+position = Vector2(121, 250)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_w48qg")
+
+[node name="name" type="Label" parent="MENU/cards/2/Bow" unique_id=1491739983]
+offset_left = 93.0
+offset_top = 7.0
+offset_right = 194.0
+offset_bottom = 120.0
+scale = Vector2(0.5, 0.5)
+text = "BOW
+"
+label_settings = SubResource("LabelSettings_0n3wm")
+
+[node name="cust" type="Label" parent="MENU/cards/2/Bow" unique_id=948030086]
+offset_left = 138.0
+offset_top = 233.0
+offset_right = 195.0
+offset_bottom = 302.0
+scale = Vector2(0.5, 0.5)
+text = "35"
+label_settings = SubResource("LabelSettings_cegan")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="details" type="Label" parent="MENU/cards/2/Bow" unique_id=1625746479]
+offset_left = -4.0
+offset_top = 94.0
+offset_right = 518.0
+offset_bottom = 555.0
+scale = Vector2(0.3, 0.3)
+text = "damaged(2.5x air damage):
+rate:
+dps(damaged per second):
+range:
+do bullets go through :
+Bounces:
+common
+"
+label_settings = SubResource("LabelSettings_4lmeg")
+
 [node name="3" type="Node2D" parent="MENU/cards" unique_id=1617423954]
 position = Vector2(400, 0)
 
@@ -629,22 +968,23 @@ offset_right = 187.0
 offset_bottom = 363.0
 flat = true
 
-[node name="Pistol" type="Node2D" parent="MENU/cards/3" unique_id=1815063203]
+[node name="Pistol" type="Node2D" parent="MENU/cards/3" unique_id=1315650520]
 visible = false
-position = Vector2(9, 93)
+position = Vector2(10, 94)
+script = ExtResource("37_h8e4i")
 
-[node name="icone" type="Sprite2D" parent="MENU/cards/3/Pistol" unique_id=1226692837]
+[node name="icone" type="Sprite2D" parent="MENU/cards/3/Pistol" unique_id=313694561]
 position = Vector2(34, 44.999996)
 rotation = 0.79484606
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("5_272bh")
 
-[node name="coin" type="Sprite2D" parent="MENU/cards/3/Pistol" unique_id=685027336]
+[node name="coin" type="Sprite2D" parent="MENU/cards/3/Pistol" unique_id=1354698522]
 position = Vector2(121, 250)
 scale = Vector2(0.15, 0.15)
 texture = ExtResource("11_w48qg")
 
-[node name="name" type="Label" parent="MENU/cards/3/Pistol" unique_id=1539052006]
+[node name="name" type="Label" parent="MENU/cards/3/Pistol" unique_id=647753200]
 offset_left = 97.0
 offset_top = 10.0
 offset_right = 198.0
@@ -653,7 +993,7 @@ scale = Vector2(0.5, 0.5)
 text = "PISTOL"
 label_settings = SubResource("LabelSettings_vxm7s")
 
-[node name="cust" type="Label" parent="MENU/cards/3/Pistol" unique_id=1432318845]
+[node name="cust" type="Label" parent="MENU/cards/3/Pistol" unique_id=1064258521]
 offset_left = 138.0
 offset_top = 233.0
 offset_right = 195.0
@@ -663,6 +1003,134 @@ text = "30"
 label_settings = SubResource("LabelSettings_cegan")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="details" type="Label" parent="MENU/cards/3/Pistol" unique_id=180099464]
+offset_left = 2.0
+offset_top = 94.0
+offset_right = 511.0
+offset_bottom = 555.0
+scale = Vector2(0.3, 0.3)
+text = "damaged(2x air damage):
+rate:
+dps(damaged per second):
+range:
+do bullets go through :
+Bounces:
+common
+"
+label_settings = SubResource("LabelSettings_4lmeg")
+
+[node name="Guns" type="Node2D" parent="MENU/cards/3" unique_id=1358655368]
+visible = false
+position = Vector2(14, 94)
+script = ExtResource("38_4lmeg")
+
+[node name="icone" type="Sprite2D" parent="MENU/cards/3/Guns" unique_id=197800760]
+position = Vector2(34, 44.999996)
+rotation = 0.79484606
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("30_jq2sk")
+
+[node name="coin" type="Sprite2D" parent="MENU/cards/3/Guns" unique_id=1226923569]
+position = Vector2(121, 250)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_w48qg")
+
+[node name="name" type="Label" parent="MENU/cards/3/Guns" unique_id=1486051173]
+offset_left = 106.0
+offset_top = 12.0
+offset_right = 207.0
+offset_bottom = 54.0
+scale = Vector2(0.5, 0.5)
+text = "SMG"
+label_settings = SubResource("LabelSettings_vxm7s")
+
+[node name="cust" type="Label" parent="MENU/cards/3/Guns" unique_id=2007260549]
+offset_left = 138.0
+offset_top = 233.0
+offset_right = 195.0
+offset_bottom = 302.0
+scale = Vector2(0.5, 0.5)
+text = "45"
+label_settings = SubResource("LabelSettings_cegan")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="details" type="Label" parent="MENU/cards/3/Guns" unique_id=416416874]
+offset_left = 2.0
+offset_top = 94.0
+offset_right = 511.0
+offset_bottom = 555.0
+scale = Vector2(0.3, 0.3)
+text = "damaged(1.5x air damage):
+rate:
+dps(damaged per second):
+range:
+do bullets go through :
+Bounces:
+common
+"
+label_settings = SubResource("LabelSettings_4lmeg")
+
+[node name="Bow" type="Node2D" parent="MENU/cards/3" unique_id=512723179]
+visible = false
+position = Vector2(14, 94)
+script = ExtResource("39_gngh3")
+
+[node name="icone" type="Sprite2D" parent="MENU/cards/3/Bow" unique_id=467091485]
+position = Vector2(38.000004, 44)
+rotation = -2.3635752
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="MENU/cards/3/Bow/icone" unique_id=491476692]
+position = Vector2(19.536234, -12.230529)
+rotation = 0.034462154
+scale = Vector2(0.87499994, 0.87499994)
+texture = ExtResource("40_gngh3")
+flip_v = true
+
+[node name="coin" type="Sprite2D" parent="MENU/cards/3/Bow" unique_id=1287488896]
+position = Vector2(121, 250)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_w48qg")
+
+[node name="name" type="Label" parent="MENU/cards/3/Bow" unique_id=62987931]
+offset_left = 93.0
+offset_top = 7.0
+offset_right = 194.0
+offset_bottom = 120.0
+scale = Vector2(0.5, 0.5)
+text = "BOW
+"
+label_settings = SubResource("LabelSettings_0n3wm")
+
+[node name="cust" type="Label" parent="MENU/cards/3/Bow" unique_id=2031303105]
+offset_left = 138.0
+offset_top = 233.0
+offset_right = 195.0
+offset_bottom = 302.0
+scale = Vector2(0.5, 0.5)
+text = "35"
+label_settings = SubResource("LabelSettings_cegan")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="details" type="Label" parent="MENU/cards/3/Bow" unique_id=1652682034]
+offset_left = -4.0
+offset_top = 94.0
+offset_right = 518.0
+offset_bottom = 555.0
+scale = Vector2(0.3, 0.3)
+text = "damaged(2.5x air damage):
+rate:
+dps(damaged per second):
+range:
+do bullets go through :
+Bounces:
+common
+"
+label_settings = SubResource("LabelSettings_4lmeg")
 
 [node name="4" type="Node2D" parent="MENU/cards" unique_id=1178185960]
 position = Vector2(600, 0)
@@ -689,22 +1157,23 @@ offset_right = 187.0
 offset_bottom = 363.0
 flat = true
 
-[node name="Pistol" type="Node2D" parent="MENU/cards/4" unique_id=2039953794]
+[node name="Pistol" type="Node2D" parent="MENU/cards/4" unique_id=1173939042]
 visible = false
-position = Vector2(9, 93)
+position = Vector2(10, 94)
+script = ExtResource("37_h8e4i")
 
-[node name="icone" type="Sprite2D" parent="MENU/cards/4/Pistol" unique_id=683611503]
+[node name="icone" type="Sprite2D" parent="MENU/cards/4/Pistol" unique_id=1433023773]
 position = Vector2(34, 44.999996)
 rotation = 0.79484606
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("5_272bh")
 
-[node name="coin" type="Sprite2D" parent="MENU/cards/4/Pistol" unique_id=1837280383]
+[node name="coin" type="Sprite2D" parent="MENU/cards/4/Pistol" unique_id=217072142]
 position = Vector2(121, 250)
 scale = Vector2(0.15, 0.15)
 texture = ExtResource("11_w48qg")
 
-[node name="name" type="Label" parent="MENU/cards/4/Pistol" unique_id=559638607]
+[node name="name" type="Label" parent="MENU/cards/4/Pistol" unique_id=89269181]
 offset_left = 97.0
 offset_top = 10.0
 offset_right = 198.0
@@ -713,7 +1182,7 @@ scale = Vector2(0.5, 0.5)
 text = "PISTOL"
 label_settings = SubResource("LabelSettings_vxm7s")
 
-[node name="cust" type="Label" parent="MENU/cards/4/Pistol" unique_id=811785769]
+[node name="cust" type="Label" parent="MENU/cards/4/Pistol" unique_id=1961447237]
 offset_left = 138.0
 offset_top = 233.0
 offset_right = 195.0
@@ -723,6 +1192,134 @@ text = "30"
 label_settings = SubResource("LabelSettings_cegan")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="details" type="Label" parent="MENU/cards/4/Pistol" unique_id=1438967631]
+offset_left = 2.0
+offset_top = 94.0
+offset_right = 511.0
+offset_bottom = 555.0
+scale = Vector2(0.3, 0.3)
+text = "damaged(2x air damage):
+rate:
+dps(damaged per second):
+range:
+do bullets go through :
+Bounces:
+common
+"
+label_settings = SubResource("LabelSettings_4lmeg")
+
+[node name="Guns" type="Node2D" parent="MENU/cards/4" unique_id=955502258]
+visible = false
+position = Vector2(14, 94)
+script = ExtResource("38_4lmeg")
+
+[node name="icone" type="Sprite2D" parent="MENU/cards/4/Guns" unique_id=1940594004]
+position = Vector2(34, 44.999996)
+rotation = 0.79484606
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("30_jq2sk")
+
+[node name="coin" type="Sprite2D" parent="MENU/cards/4/Guns" unique_id=411045767]
+position = Vector2(121, 250)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_w48qg")
+
+[node name="name" type="Label" parent="MENU/cards/4/Guns" unique_id=1660178422]
+offset_left = 106.0
+offset_top = 12.0
+offset_right = 207.0
+offset_bottom = 54.0
+scale = Vector2(0.5, 0.5)
+text = "SMG"
+label_settings = SubResource("LabelSettings_vxm7s")
+
+[node name="cust" type="Label" parent="MENU/cards/4/Guns" unique_id=2074267773]
+offset_left = 138.0
+offset_top = 233.0
+offset_right = 195.0
+offset_bottom = 302.0
+scale = Vector2(0.5, 0.5)
+text = "45"
+label_settings = SubResource("LabelSettings_cegan")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="details" type="Label" parent="MENU/cards/4/Guns" unique_id=1968681021]
+offset_left = 2.0
+offset_top = 94.0
+offset_right = 511.0
+offset_bottom = 555.0
+scale = Vector2(0.3, 0.3)
+text = "damaged(1.5x air damage):
+rate:
+dps(damaged per second):
+range:
+do bullets go through :
+Bounces:
+common
+"
+label_settings = SubResource("LabelSettings_4lmeg")
+
+[node name="Bow" type="Node2D" parent="MENU/cards/4" unique_id=35486373]
+visible = false
+position = Vector2(14, 94)
+script = ExtResource("39_gngh3")
+
+[node name="icone" type="Sprite2D" parent="MENU/cards/4/Bow" unique_id=1473736477]
+position = Vector2(38.000004, 44)
+rotation = -2.3635752
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="MENU/cards/4/Bow/icone" unique_id=1717239765]
+position = Vector2(19.536234, -12.230529)
+rotation = 0.034462154
+scale = Vector2(0.87499994, 0.87499994)
+texture = ExtResource("40_gngh3")
+flip_v = true
+
+[node name="coin" type="Sprite2D" parent="MENU/cards/4/Bow" unique_id=653323992]
+position = Vector2(121, 250)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_w48qg")
+
+[node name="name" type="Label" parent="MENU/cards/4/Bow" unique_id=1448400641]
+offset_left = 93.0
+offset_top = 7.0
+offset_right = 194.0
+offset_bottom = 120.0
+scale = Vector2(0.5, 0.5)
+text = "BOW
+"
+label_settings = SubResource("LabelSettings_0n3wm")
+
+[node name="cust" type="Label" parent="MENU/cards/4/Bow" unique_id=64542179]
+offset_left = 138.0
+offset_top = 233.0
+offset_right = 195.0
+offset_bottom = 302.0
+scale = Vector2(0.5, 0.5)
+text = "35"
+label_settings = SubResource("LabelSettings_cegan")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="details" type="Label" parent="MENU/cards/4/Bow" unique_id=1915240331]
+offset_left = -4.0
+offset_top = 94.0
+offset_right = 518.0
+offset_bottom = 555.0
+scale = Vector2(0.3, 0.3)
+text = "damaged(2.5x air damage):
+rate:
+dps(damaged per second):
+range:
+do bullets go through :
+Bounces:
+common
+"
+label_settings = SubResource("LabelSettings_4lmeg")
 
 [node name="buy" type="AudioStreamPlayer2D" parent="MENU/cards" unique_id=484756755]
 stream = ExtResource("11_efxa6")
@@ -739,6 +1336,7 @@ scale = Vector2(0.35, 0.35)
 texture = ExtResource("31_htxhm")
 
 [node name="1" type="Sprite2D" parent="MENU/slots/SLOT1" unique_id=1312107462]
+visible = false
 position = Vector2(-34.285717, 2.4489555)
 rotation = 0.7363797
 scale = Vector2(1.7, 1.7)
@@ -750,6 +1348,20 @@ position = Vector2(-1.6326399, 2.448954)
 rotation = 0.7363797
 scale = Vector2(2.2, 2.2)
 texture = ExtResource("30_jq2sk")
+
+[node name="3" type="Sprite2D" parent="MENU/slots/SLOT1" unique_id=1091603398]
+visible = false
+position = Vector2(6.5306206, 6.5306435)
+rotation = -2.3635752
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="MENU/slots/SLOT1/3" unique_id=1679053919]
+position = Vector2(19.536234, -12.230529)
+rotation = 0.034462154
+scale = Vector2(0.87499994, 0.87499994)
+texture = ExtResource("40_gngh3")
+flip_v = true
 
 [node name="SLOT2" type="Sprite2D" parent="MENU/slots" unique_id=1233665156]
 position = Vector2(228, 502)
@@ -764,10 +1376,25 @@ scale = Vector2(2.2, 2.2)
 texture = ExtResource("30_jq2sk")
 
 [node name="1" type="Sprite2D" parent="MENU/slots/SLOT2" unique_id=1985306749]
+visible = false
 position = Vector2(-34.285717, 2.4489555)
 rotation = 0.7363797
 scale = Vector2(1.7, 1.7)
 texture = ExtResource("5_272bh")
+
+[node name="3" type="Sprite2D" parent="MENU/slots/SLOT2" unique_id=1000625258]
+visible = false
+position = Vector2(6.5306206, 6.5306435)
+rotation = -2.3635752
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="MENU/slots/SLOT2/3" unique_id=1442282441]
+position = Vector2(19.536234, -12.230529)
+rotation = 0.034462154
+scale = Vector2(0.87499994, 0.87499994)
+texture = ExtResource("40_gngh3")
+flip_v = true
 
 [node name="SLOT3" type="Sprite2D" parent="MENU/slots" unique_id=1098659365]
 position = Vector2(373, 502)
@@ -782,10 +1409,25 @@ scale = Vector2(2.2, 2.2)
 texture = ExtResource("30_jq2sk")
 
 [node name="1" type="Sprite2D" parent="MENU/slots/SLOT3" unique_id=618016107]
+visible = false
 position = Vector2(-34.285717, 2.4489555)
 rotation = 0.7363797
 scale = Vector2(1.7, 1.7)
 texture = ExtResource("5_272bh")
+
+[node name="3" type="Sprite2D" parent="MENU/slots/SLOT3" unique_id=180199410]
+visible = false
+position = Vector2(6.5306206, 6.5306435)
+rotation = -2.3635752
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="MENU/slots/SLOT3/3" unique_id=70922820]
+position = Vector2(19.536234, -12.230529)
+rotation = 0.034462154
+scale = Vector2(0.87499994, 0.87499994)
+texture = ExtResource("40_gngh3")
+flip_v = true
 
 [node name="SLOT4" type="Sprite2D" parent="MENU/slots" unique_id=2033310767]
 position = Vector2(518, 502)
@@ -800,10 +1442,25 @@ scale = Vector2(2.2, 2.2)
 texture = ExtResource("30_jq2sk")
 
 [node name="1" type="Sprite2D" parent="MENU/slots/SLOT4" unique_id=1838085231]
+visible = false
 position = Vector2(-34.285717, 2.4489555)
 rotation = 0.7363797
 scale = Vector2(1.7, 1.7)
 texture = ExtResource("5_272bh")
+
+[node name="3" type="Sprite2D" parent="MENU/slots/SLOT4" unique_id=1937863512]
+visible = false
+position = Vector2(6.5306206, 6.5306435)
+rotation = -2.3635752
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="MENU/slots/SLOT4/3" unique_id=382478888]
+position = Vector2(19.536234, -12.230529)
+rotation = 0.034462154
+scale = Vector2(0.87499994, 0.87499994)
+texture = ExtResource("40_gngh3")
+flip_v = true
 
 [node name="SLOT5" type="Sprite2D" parent="MENU/slots" unique_id=444328530]
 position = Vector2(663, 502)
@@ -818,10 +1475,25 @@ scale = Vector2(2.2, 2.2)
 texture = ExtResource("30_jq2sk")
 
 [node name="1" type="Sprite2D" parent="MENU/slots/SLOT5" unique_id=378139988]
+visible = false
 position = Vector2(-34.285717, 2.4489555)
 rotation = 0.7363797
 scale = Vector2(1.7, 1.7)
 texture = ExtResource("5_272bh")
+
+[node name="3" type="Sprite2D" parent="MENU/slots/SLOT5" unique_id=780018452]
+visible = false
+position = Vector2(6.5306206, 6.5306435)
+rotation = -2.3635752
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="MENU/slots/SLOT5/3" unique_id=561471184]
+position = Vector2(19.536234, -12.230529)
+rotation = 0.034462154
+scale = Vector2(0.87499994, 0.87499994)
+texture = ExtResource("40_gngh3")
+flip_v = true
 
 [node name="SLOT6" type="Sprite2D" parent="MENU/slots" unique_id=710849761]
 position = Vector2(809.99994, 502.85715)
@@ -836,10 +1508,25 @@ scale = Vector2(2.2, 2.2)
 texture = ExtResource("30_jq2sk")
 
 [node name="1" type="Sprite2D" parent="MENU/slots/SLOT6" unique_id=967575150]
+visible = false
 position = Vector2(-34.285717, 2.4489555)
 rotation = 0.7363797
 scale = Vector2(1.7, 1.7)
 texture = ExtResource("5_272bh")
+
+[node name="3" type="Sprite2D" parent="MENU/slots/SLOT6" unique_id=2113008284]
+visible = false
+position = Vector2(6.5306206, 6.5306435)
+rotation = -2.3635752
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("39_d2t1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="MENU/slots/SLOT6/3" unique_id=2074425075]
+position = Vector2(19.536234, -12.230529)
+rotation = 0.034462154
+scale = Vector2(0.87499994, 0.87499994)
+texture = ExtResource("40_gngh3")
+flip_v = true
 
 [node name="Button" type="Button" parent="MENU" unique_id=1154346772]
 offset_left = 947.0
@@ -856,4 +1543,6 @@ texture = ExtResource("32_jq2sk")
 
 [connection signal="pressed" from="MENU/cards/1/Button" to="MENU/cards" method="one_pressed"]
 [connection signal="pressed" from="MENU/cards/2/Button" to="MENU/cards" method="two_pressed"]
+[connection signal="pressed" from="MENU/cards/3/Button" to="MENU/cards" method="tree_pressed"]
+[connection signal="pressed" from="MENU/cards/4/Button" to="MENU/cards" method="for_pressed"]
 [connection signal="pressed" from="MENU/Button" to="MENU" method="OUT"]

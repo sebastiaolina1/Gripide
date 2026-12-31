@@ -1,21 +1,23 @@
 extends Node2D
 
 @export var inimigo : PackedScene
-# Called when the node enters the scene tree for the first time.
+var on = false
+var spawning = false
 func _ready() -> void:
-	spawn()
-
+	on = true
 func spawn():
+	spawning =true
 	var player = get_tree().get_first_node_in_group("player")
-	while true and process_mode == Node.PROCESS_MODE_INHERIT:
+	while on:
 		var novo_inimigo = inimigo.instantiate()
-		var x = randi_range(50,1100)
-		while abs(x-player.global_position.x)<150:
-			x = randi_range(50,1100)
-		var y = randi_range(50, 700)
-		novo_inimigo.position = Vector2(x,y)
+		var x = randi_range(50, 1100)
+		while abs(x-player.global_position.x) < 150:
+			x = randi_range(50, 1100)
+		var y  =randi_range(50,600)
+		novo_inimigo.position= Vector2(x, y)
 		get_parent().add_child.call_deferred(novo_inimigo)
 		await get_tree().create_timer(Global.rate).timeout
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	spawning = false
+func _process(_delta: float):
+	if on and not spawning:
+		spawn()

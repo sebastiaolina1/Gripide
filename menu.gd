@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var coins : Label
+@export var spawn : Node2D
 @onready var Player : CharacterBody2D = get_parent().get_node("GAME").get_node("Player")
 # Called when the node enters the scene tree for the first time.
 
@@ -9,10 +10,12 @@ var time = 1
 func _process(delta: float) -> void:
 	coins.text = str(Global.coin)
 func start():
+	spawn.on = false
 	if time >1:
-		Global.inflação*=1.25
+		Global.inflação*=1.1
 
 func OUT() -> void:
+	spawn.on = true
 	time +=1
 	Player.get_parent().show()
 	hide()

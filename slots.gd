@@ -13,6 +13,13 @@ extends Node2D
 @onready var wepon42 : Sprite2D = $"SLOT4/2"
 @onready var wepon52 : Sprite2D = $"SLOT5/2"
 @onready var wepon62 : Sprite2D = $"SLOT6/2"
+
+@onready var wepon13 : Sprite2D = $"SLOT1/3"
+@onready var wepon23 : Sprite2D = $"SLOT2/3"
+@onready var wepon33 : Sprite2D = $"SLOT3/3"
+@onready var wepon43 : Sprite2D = $"SLOT4/3"
+@onready var wepon53 : Sprite2D = $"SLOT5/3"
+@onready var wepon63 : Sprite2D = $"SLOT6/3"
 func lotado():
 	if Global.gun1>0 and Global.gun2>0 and Global.gun3>0 and Global.gun4>0 and Global.gun5>0 and Global.gun6>0:
 		return true
@@ -44,6 +51,19 @@ func add(h):
 			Global.gun4 = 21
 		elif Global.gun5 == 0:
 			Global.gun5 = 21
+		else:
+			Global.gun6 = 21
+	if h == 31:
+		if Global.gun1 == 0:
+			Global.gun1 = 31
+		elif Global.gun2 == 0:
+			Global.gun2 = 31
+		elif Global.gun3 == 0:
+			Global.gun3 = 31
+		elif Global.gun4 == 0:
+			Global.gun4 = 31
+		elif Global.gun5 == 0:
+			Global.gun5 = 31
 		else:
 			Global.gun6 = 21
 func _process(_delta: float) -> void:
@@ -97,3 +117,30 @@ func _process(_delta: float) -> void:
 		wepon62.show()
 	else:
 		wepon62.hide()
+	
+	
+	
+	if Global.gun1 == 31:
+		wepon13.show()
+	else:
+		wepon13.hide()
+	if Global.gun2 == 31:
+		wepon23.show()
+	else:
+		wepon23.hide()
+	if Global.gun3 == 31:
+		wepon33.show()
+	else:
+		wepon33.hide()
+	if Global.gun4 == 31:
+		wepon43.show()
+	else:
+		wepon43.hide()
+	if Global.gun5 == 31:
+		wepon53.show()
+	else:
+		wepon52.hide()
+	if Global.gun6 == 31:
+		wepon63.show()
+	else:
+		wepon63.hide()

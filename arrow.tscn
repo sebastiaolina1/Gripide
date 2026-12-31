@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cujo3wllmn6mx"]
+
+[ext_resource type="Script" uid="uid://bqgy2m0wbrtnk" path="res://arrow.gd" id="1_2ndhl"]
+[ext_resource type="Texture2D" uid="uid://dgqway8csp6ej" path="res://ASSETS/flecha.png" id="2_acd0x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8qja"]
+size = Vector2(18.5, 4.5)
+
+[node name="Area2D" type="Area2D" unique_id=544951600]
+scale = Vector2(3, 3)
+script = ExtResource("1_2ndhl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1284934230]
+position = Vector2(0, 0.3333333)
+scale = Vector2(0.14, 0.08366667)
+texture = ExtResource("2_acd0x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1837833020]
+position = Vector2(0.3333333, -0.6666667)
+scale = Vector2(1.1000001, 0.5)
+shape = SubResource("RectangleShape2D_v8qja")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
