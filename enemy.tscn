@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dopc5nih4hoi5"]
+
+[ext_resource type="Texture2D" uid="uid://byeo0nl5m1ixb" path="res://ASSETS/Gripide2.png" id="1_7k104"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gyqm"]
+
+[node name="ENEMY" type="CharacterBody2D" unique_id=269803474 groups=["inimigos"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=93463184]
+shape = SubResource("RectangleShape2D_4gyqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=314846203]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_7k104")
