@@ -21,9 +21,13 @@ func out():
 	get_parent().get_parent().get_node("MENU").show()
 	get_parent().hide()
 	get_parent().get_parent().get_node("MENU").process_mode = PROCESS_MODE_INHERIT
-	get_parent().get_parent().process_mode = PROCESS_MODE_DISABLED
+	get_parent().process_mode = PROCESS_MODE_DISABLED
 func _ready():
+	canvas.show()
 	wave.text = str(int(wave.text)+1)
+	Global.time *=1.5
+	Global.rate *=0.5
+	dinheiro.text = str(Global.coin)
 func _physics_process(delta: float) -> void:
 	if vida <=0:
 		out()
@@ -39,7 +43,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED * delta)
 		velocity.y = move_toward(velocity.y, 0, SPEED * delta)
-	
 	move_and_slide()
 func coin(value):
 	Global.coin +=value

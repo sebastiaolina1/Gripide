@@ -3,7 +3,7 @@ extends Node
 var cooldawn = 10
 var coin = 20
 var rate = 5
-var gun1 = 1
+var gun1 = 11
 var gun2 = 0
 var gun3 = 0
 var gun4 = 0

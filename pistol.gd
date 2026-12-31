@@ -9,7 +9,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 var can = true
 func shoot():
-	if can && Global.gun1 == 1:
+	if can && Global.gun1 == 11:
 		can = false
 		var bala = null
 		bala = bullet.instantiate()
@@ -24,5 +24,9 @@ func shoot():
 		can = true
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	if Global.gun1 == 11:
+		show()
+	else:
+		hide()
 	shoot()
 		
