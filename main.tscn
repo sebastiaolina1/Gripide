@@ -53,6 +53,17 @@
 [ext_resource type="Texture2D" uid="uid://622quqbkujf0" path="res://ASSETS/arco carregado.png" id="39_d2t1y"]
 [ext_resource type="Script" uid="uid://c2mmfbrys2e1u" path="res://bow_card1.gd" id="39_gngh3"]
 [ext_resource type="Texture2D" uid="uid://dgqway8csp6ej" path="res://ASSETS/flecha.png" id="40_gngh3"]
+[ext_resource type="Script" uid="uid://bdj5iqh8wltss" path="res://damagepistol1.gd" id="49_rnkwl"]
+[ext_resource type="Script" uid="uid://by15pic622u6u" path="res://damagegun1.gd" id="51_rm4vd"]
+[ext_resource type="Script" uid="uid://bsesubnftrw75" path="res://damagepistol2.gd" id="53_b17eg"]
+[ext_resource type="Script" uid="uid://spqsb84wrm0t" path="res://damagegun2.gd" id="53_pjyto"]
+[ext_resource type="Script" uid="uid://533juieqjotk" path="res://speed.gd" id="54_6iyjs"]
+[ext_resource type="Script" uid="uid://dworpvyc0xkkc" path="res://damagegun3.gd" id="54_sm6fg"]
+[ext_resource type="Script" uid="uid://x40rnjcgy3lg" path="res://vida.gd" id="55_4w656"]
+[ext_resource type="Script" uid="uid://dntbdsk7t6vxk" path="res://damagegun4.gd" id="55_b17eg"]
+[ext_resource type="Script" uid="uid://b6j3eeusfnie8" path="res://air_damage.gd" id="55_e71vb"]
+[ext_resource type="Script" uid="uid://b52s80tn6t5ti" path="res://damagepistol3.gd" id="55_ntx8l"]
+[ext_resource type="Script" uid="uid://bxtmtloj4nsyc" path="res://damagepistol4.gd" id="57_uatky"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(1205, 33)
@@ -84,8 +95,29 @@ font_size = 50
 [sub_resource type="LabelSettings" id="LabelSettings_4lmeg"]
 font_size = 40
 
+[sub_resource type="LabelSettings" id="LabelSettings_e71vb"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_rnkwl"]
+font_size = 48
+
 [sub_resource type="LabelSettings" id="LabelSettings_0n3wm"]
 font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_ntx8l"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_uatky"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_rqtf5"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_48c0q"]
+font_size = 70
+
+[sub_resource type="LabelSettings" id="LabelSettings_6iyjs"]
+font_size = 32
 
 [node name="MAIN" type="Node2D" unique_id=1348050250]
 
@@ -627,23 +659,32 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="details" type="Label" parent="MENU/cards/1/Pistol" unique_id=1129564701]
-offset_left = 2.0
 offset_top = 94.0
-offset_right = 511.0
-offset_bottom = 555.0
+offset_right = 509.0
+offset_bottom = 613.0
 scale = Vector2(0.3, 0.3)
-text = "damaged(2x air damage):
+text = "damage(2x air damage):
 rate:
 dps(damaged per second):
 range:
 do bullets go through :
 Bounces:
++3 air damage 
 common
 "
 label_settings = SubResource("LabelSettings_4lmeg")
 
+[node name="damage" type="Label" parent="MENU/cards/1/Pistol/details" unique_id=1679341846]
+layout_mode = 0
+offset_left = 476.66666
+offset_top = -3.333334
+offset_right = 531.6666
+offset_bottom = 63.666664
+text = "12"
+label_settings = SubResource("LabelSettings_e71vb")
+script = ExtResource("49_rnkwl")
+
 [node name="Guns" type="Node2D" parent="MENU/cards/1" unique_id=250038738]
-visible = false
 position = Vector2(14, 94)
 script = ExtResource("38_4lmeg")
 
@@ -679,12 +720,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="details" type="Label" parent="MENU/cards/1/Guns" unique_id=44670007]
-offset_left = 2.0
+offset_left = -4.0
 offset_top = 94.0
-offset_right = 511.0
+offset_right = 518.0
 offset_bottom = 555.0
 scale = Vector2(0.3, 0.3)
-text = "damaged(1.5x air damage):
+text = "damage(1.5x air damage):
 rate:
 dps(damaged per second):
 range:
@@ -693,6 +734,16 @@ Bounces:
 common
 "
 label_settings = SubResource("LabelSettings_4lmeg")
+
+[node name="Label" type="Label" parent="MENU/cards/1/Guns/details" unique_id=1687750597]
+layout_mode = 0
+offset_left = 503.33334
+offset_top = -3.3333333
+offset_right = 558.3334
+offset_bottom = 63.666668
+text = "13"
+label_settings = SubResource("LabelSettings_rnkwl")
+script = ExtResource("51_rm4vd")
 
 [node name="Bow" type="Node2D" parent="MENU/cards/1" unique_id=1692593697]
 visible = false
@@ -780,7 +831,6 @@ offset_bottom = 363.0
 flat = true
 
 [node name="Pistol" type="Node2D" parent="MENU/cards/2" unique_id=1631117089]
-visible = false
 position = Vector2(10, 94)
 script = ExtResource("37_h8e4i")
 
@@ -827,9 +877,18 @@ dps(damaged per second):
 range:
 do bullets go through :
 Bounces:
++3 air damage 
 common
 "
 label_settings = SubResource("LabelSettings_4lmeg")
+
+[node name="Label" type="Label" parent="MENU/cards/2/Pistol/details" unique_id=1555519150]
+layout_mode = 0
+offset_left = -6.666626
+offset_top = -313.3333
+offset_right = 33.333374
+offset_bottom = -290.3333
+script = ExtResource("53_b17eg")
 
 [node name="Guns" type="Node2D" parent="MENU/cards/2" unique_id=1341806177]
 visible = false
@@ -868,12 +927,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="details" type="Label" parent="MENU/cards/2/Guns" unique_id=462205551]
-offset_left = 2.0
-offset_top = 94.0
-offset_right = 511.0
-offset_bottom = 555.0
+offset_left = -4.0
+offset_top = 95.0
+offset_right = 518.0
+offset_bottom = 556.0
 scale = Vector2(0.3, 0.3)
-text = "damaged(1.5x air damage):
+text = "damage(1.5x air damage):
 rate:
 dps(damaged per second):
 range:
@@ -882,6 +941,15 @@ Bounces:
 common
 "
 label_settings = SubResource("LabelSettings_4lmeg")
+
+[node name="Label" type="Label" parent="MENU/cards/2/Guns/details" unique_id=1705713477]
+layout_mode = 0
+offset_left = 500.0
+offset_right = 555.0
+offset_bottom = 67.0
+text = "13"
+label_settings = SubResource("LabelSettings_ntx8l")
+script = ExtResource("53_pjyto")
 
 [node name="Bow" type="Node2D" parent="MENU/cards/2" unique_id=905872272]
 visible = false
@@ -1016,12 +1084,18 @@ dps(damaged per second):
 range:
 do bullets go through :
 Bounces:
++3 air damage 
 common
 "
 label_settings = SubResource("LabelSettings_4lmeg")
 
+[node name="Label" type="Label" parent="MENU/cards/3/Pistol/details" unique_id=1134494977]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("55_ntx8l")
+
 [node name="Guns" type="Node2D" parent="MENU/cards/3" unique_id=1358655368]
-visible = false
 position = Vector2(14, 94)
 script = ExtResource("38_4lmeg")
 
@@ -1057,12 +1131,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="details" type="Label" parent="MENU/cards/3/Guns" unique_id=416416874]
-offset_left = 2.0
-offset_top = 94.0
-offset_right = 511.0
-offset_bottom = 555.0
+offset_left = -3.0
+offset_top = 95.0
+offset_right = 519.0
+offset_bottom = 556.0
 scale = Vector2(0.3, 0.3)
-text = "damaged(1.5x air damage):
+text = "damage(1.5x air damage):
 rate:
 dps(damaged per second):
 range:
@@ -1071,6 +1145,16 @@ Bounces:
 common
 "
 label_settings = SubResource("LabelSettings_4lmeg")
+
+[node name="Label" type="Label" parent="MENU/cards/3/Guns/details" unique_id=926738962]
+layout_mode = 0
+offset_left = 499.99997
+offset_top = -3.333333
+offset_right = 555.0
+offset_bottom = 63.666668
+text = "13"
+label_settings = SubResource("LabelSettings_uatky")
+script = ExtResource("54_sm6fg")
 
 [node name="Bow" type="Node2D" parent="MENU/cards/3" unique_id=512723179]
 visible = false
@@ -1205,12 +1289,18 @@ dps(damaged per second):
 range:
 do bullets go through :
 Bounces:
++3 air damage 
 common
 "
 label_settings = SubResource("LabelSettings_4lmeg")
 
+[node name="Label" type="Label" parent="MENU/cards/4/Pistol/details" unique_id=837901846]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("57_uatky")
+
 [node name="Guns" type="Node2D" parent="MENU/cards/4" unique_id=955502258]
-visible = false
 position = Vector2(14, 94)
 script = ExtResource("38_4lmeg")
 
@@ -1246,12 +1336,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="details" type="Label" parent="MENU/cards/4/Guns" unique_id=1968681021]
-offset_left = 2.0
+offset_left = -3.0
 offset_top = 94.0
-offset_right = 511.0
+offset_right = 519.0
 offset_bottom = 555.0
 scale = Vector2(0.3, 0.3)
-text = "damaged(1.5x air damage):
+text = "damage(1.5x air damage):
 rate:
 dps(damaged per second):
 range:
@@ -1260,6 +1350,16 @@ Bounces:
 common
 "
 label_settings = SubResource("LabelSettings_4lmeg")
+
+[node name="Label" type="Label" parent="MENU/cards/4/Guns/details" unique_id=98101431]
+layout_mode = 0
+offset_left = 500.0
+offset_top = -3.333334
+offset_right = 555.0
+offset_bottom = 63.666664
+text = "13"
+label_settings = SubResource("LabelSettings_rqtf5")
+script = ExtResource("55_b17eg")
 
 [node name="Bow" type="Node2D" parent="MENU/cards/4" unique_id=35486373]
 visible = false
@@ -1540,6 +1640,45 @@ offset_bottom = 105.0
 position = Vector2(979.99994, 369)
 scale = Vector2(0.84999985, 0.91666657)
 texture = ExtResource("32_jq2sk")
+
+[node name="Label" type="Label" parent="MENU/list" unique_id=101810297]
+offset_left = 827.0
+offset_top = 109.0
+offset_right = 1237.0
+offset_bottom = 502.0
+scale = Vector2(0.5, 0.5)
+text = "speed:
+air damage:
+health:
+"
+label_settings = SubResource("LabelSettings_48c0q")
+
+[node name="speed" type="Label" parent="MENU/list" unique_id=1279657348]
+offset_left = 950.0
+offset_top = 111.0
+offset_right = 1005.0
+offset_bottom = 156.0
+text = "200"
+label_settings = SubResource("LabelSettings_6iyjs")
+script = ExtResource("54_6iyjs")
+
+[node name="air damage" type="Label" parent="MENU/list" unique_id=1825842007]
+offset_left = 1032.0
+offset_top = 164.0
+offset_right = 1087.0
+offset_bottom = 209.0
+text = "1"
+label_settings = SubResource("LabelSettings_6iyjs")
+script = ExtResource("55_e71vb")
+
+[node name="vida" type="Label" parent="MENU/list" unique_id=261240890]
+offset_left = 947.0
+offset_top = 210.0
+offset_right = 1002.0
+offset_bottom = 255.0
+text = "100"
+label_settings = SubResource("LabelSettings_6iyjs")
+script = ExtResource("55_4w656")
 
 [connection signal="pressed" from="MENU/cards/1/Button" to="MENU/cards" method="one_pressed"]
 [connection signal="pressed" from="MENU/cards/2/Button" to="MENU/cards" method="two_pressed"]

@@ -32,6 +32,9 @@ func _ready():
 	Global.rate *=0.6
 	dinheiro.text = str(Global.coin)
 func _physics_process(delta: float) -> void:
+	if vida > Global.vida:
+		vida = Global.vida
+	SPEED = Global.speed
 	if vida <=0:
 		Global.coin = 0
 		dinheiro.text = str(Global.coin)

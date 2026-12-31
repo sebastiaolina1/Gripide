@@ -78,6 +78,7 @@ func _ready() -> void:
 	one = cards.pick_random()
 	two = cards.pick_random()
 	tree = cards.pick_random()
+	four = cards.pick_random()
 func one_pressed():
 	if one == 11:
 		if Global.coin >= int(30*Global.inflação) && slots.lotado() == false:

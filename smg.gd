@@ -14,7 +14,7 @@ func shoot():
 		var bala = null
 		bala = bullet.instantiate()
 		get_parent().get_parent().get_parent().get_parent().add_child(bala)
-		bala.dano = 10
+		bala.dano = 10+int(Global.air_damage*1.5)
 		bala.atravessa = true
 		bala.scale*=0.75
 		bala.global_position = spawn.global_position

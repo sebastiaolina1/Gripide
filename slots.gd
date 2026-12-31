@@ -28,6 +28,7 @@ func lotado():
 
 func add(h):
 	if h == 11:
+		Global.air_damage+=3
 		if Global.gun1 == 0:
 			Global.gun1 = 11
 		elif Global.gun2 == 0:

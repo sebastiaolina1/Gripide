@@ -10,6 +10,7 @@ var time = 1
 func _process(delta: float) -> void:
 	coins.text = str(Global.coin)
 func start():
+	$cards._ready()
 	spawn.on = false
 	if time >1:
 		Global.inflação*=1.1
