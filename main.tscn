@@ -4,15 +4,27 @@
 [ext_resource type="Texture2D" uid="uid://8l5ufm48go6m" path="res://ASSETS/fundo.png" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://byeo0nl5m1ixb" path="res://ASSETS/Gripide2.png" id="2_h2yge"]
 [ext_resource type="Script" uid="uid://cx5smwbvqj7e6" path="res://one.gd" id="4_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://ltx1cy3egy7f" path="res://icon.svg" id="5_272bh"]
+[ext_resource type="Texture2D" uid="uid://oybs6jnbyeo0" path="res://ASSETS/gun.png" id="5_272bh"]
 [ext_resource type="Script" uid="uid://nsfjl8olay8o" path="res://spawner.gd" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://d4fdcyvt5lqhh" path="res://pistol.gd" id="6_5vw27"]
 [ext_resource type="PackedScene" uid="uid://dopc5nih4hoi5" path="res://enemy.tscn" id="7_5vw27"]
+[ext_resource type="PackedScene" uid="uid://so1rbru7uqd0" path="res://bullet.tscn" id="7_kek77"]
+[ext_resource type="AudioStream" uid="uid://dwi5hr4moj7p" path="res://ASSETS/universfield-gunshot-352466.mp3" id="8_4c57u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(1205, 33)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 10.3333435
+
+[sub_resource type="LabelSettings" id="LabelSettings_4c57u"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_efxa6"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_dg77c"]
+font_size = 30
 
 [node name="MAIN" type="Node2D" unique_id=1348050250]
 
@@ -43,9 +55,11 @@ position = Vector2(552, 311)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("2_0xm2m")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=27762791]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=27762791 node_paths=PackedStringArray("tempo", "wave") groups=["player"]]
 position = Vector2(566, 344)
 script = ExtResource("1_0xm2m")
+tempo = NodePath("../CanvasLayer/Label2")
+wave = NodePath("../CanvasLayer/Label/wave")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1317486214]
 position = Vector2(1, -1)
@@ -60,14 +74,50 @@ texture = ExtResource("2_h2yge")
 [node name="guns" type="Node2D" parent="Player" unique_id=1896696195]
 
 [node name="one" type="Node2D" parent="Player/guns" unique_id=763848056]
-position = Vector2(90, -2)
+position = Vector2(64, 4)
 script = ExtResource("4_1bvp3")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player/guns/one" unique_id=476770293]
-position = Vector2(29.000004, -1)
-scale = Vector2(0.44550616, 0.15550914)
+[node name="pistol" type="Sprite2D" parent="Player/guns/one" unique_id=476770293 node_paths=PackedStringArray("sound_tiro")]
+position = Vector2(16.999971, -4)
+scale = Vector2(0.25921127, 0.15550914)
 texture = ExtResource("5_272bh")
+flip_h = true
+script = ExtResource("6_5vw27")
+bullet = ExtResource("7_kek77")
+sound_tiro = NodePath("tiro")
+
+[node name="spawn" type="Node2D" parent="Player/guns/one/pistol" unique_id=972992542]
+position = Vector2(115.73571, -38.58294)
+
+[node name="tiro" type="AudioStreamPlayer2D" parent="Player/guns/one/pistol" unique_id=1828806431]
+stream = ExtResource("8_4c57u")
 
 [node name="spawner" type="Node2D" parent="." unique_id=175850162]
 script = ExtResource("5_lquwl")
 inimigo = ExtResource("7_5vw27")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=93924850]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1371902189]
+offset_left = 979.0
+offset_top = 39.0
+offset_right = 1063.0
+offset_bottom = 81.0
+text = "WAVE"
+label_settings = SubResource("LabelSettings_4c57u")
+
+[node name="wave" type="Label" parent="CanvasLayer/Label" unique_id=762661572]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 1.0
+offset_right = 151.0
+offset_bottom = 43.0
+text = "0"
+label_settings = SubResource("LabelSettings_efxa6")
+
+[node name="Label2" type="Label" parent="CanvasLayer" unique_id=1574832378]
+offset_left = 535.0
+offset_top = 48.0
+offset_right = 575.0
+offset_bottom = 71.0
+label_settings = SubResource("LabelSettings_dg77c")

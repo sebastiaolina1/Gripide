@@ -1,14 +1,31 @@
 [gd_scene format=3 uid="uid://dopc5nih4hoi5"]
 
-[ext_resource type="Texture2D" uid="uid://byeo0nl5m1ixb" path="res://ASSETS/Gripide2.png" id="1_7k104"]
+[ext_resource type="Script" uid="uid://cs3jcxt63akox" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://bsl2tdtxgst2d" path="res://ASSETS/ENEMY.png" id="1_7k104"]
+[ext_resource type="Script" uid="uid://id1vnl8hq2aw" path="res://dameged.gd" id="3_qi2p4"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gyqm"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_4c57u"]
+radius = 22.022715
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_efxa6"]
+radius = 41.0
 
 [node name="ENEMY" type="CharacterBody2D" unique_id=269803474 groups=["inimigos"]]
+script = ExtResource("1_4gyqm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=93463184]
-shape = SubResource("RectangleShape2D_4gyqm")
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_4c57u")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=314846203]
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("1_7k104")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1033818149]
+position = Vector2(0, 3)
+script = ExtResource("3_qi2p4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=919914316]
+shape = SubResource("CircleShape2D_efxa6")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

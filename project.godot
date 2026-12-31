@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="Gripide"
+run/main_scene="uid://cp8470uoxw7yy"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://xe0ac1ols24y"
 
 [display]
 
