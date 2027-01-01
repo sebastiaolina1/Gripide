@@ -2,7 +2,8 @@ extends Node
 
 var cooldawn = 10
 var coin = 20
-var rate = 2
+var rate = 4
+var enemy_life = 25
 var gun1 = 11
 var gun2 = 0
 var gun3 = 0

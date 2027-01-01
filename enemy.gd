@@ -9,14 +9,24 @@ var player
 var direcao = Vector2.ZERO
 var tempo = 0.0
 func _ready():
+	vida = Global.enemy_life
 	player = get_tree().get_first_node_in_group("player")
 func dano(h):
 	vida -= h
 	if vida <= 0:
+		var x = randi_range(1,2)
 		var dropado = drop.instantiate()
 		get_tree().current_scene.add_child.call_deferred(dropado)
-		$CollisionShape2D.set_deferred("disabled", true)
 		dropado.global_position = global_position
+		dropado.global_position.x += randi_range(-10,10)
+		dropado.global_position.y += randi_range(-10,10)
+		if x == 2:
+			dropado = drop.instantiate()
+			get_tree().current_scene.add_child.call_deferred(dropado)
+			dropado.global_position = global_position
+			dropado.global_position.x += randi_range(-10,10)
+			dropado.global_position.y += randi_range(-10,10)
+		$CollisionShape2D.set_deferred("disabled", true)
 		get_tree().current_scene.get_node("GAME").get_node("hit").play()
 		queue_free()
 

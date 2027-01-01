@@ -21,7 +21,7 @@ func shoot():
 		flecha = arrow.instantiate()
 		get_parent().get_parent().get_parent().get_parent().add_child(flecha)
 		flecha.show()
-		flecha.dano =30
+		flecha.dano =20+(Global.air_damage*2.5)
 		flecha.atravessa = false
 		flecha.scale*=0.75
 		flecha.global_position = spawn.global_position

@@ -55,6 +55,7 @@ func add(h):
 		else:
 			Global.gun6 = 21
 	if h == 31:
+		Global.air_damage+=5
 		if Global.gun1 == 0:
 			Global.gun1 = 31
 		elif Global.gun2 == 0:
@@ -140,8 +141,18 @@ func _process(_delta: float) -> void:
 	if Global.gun5 == 31:
 		wepon53.show()
 	else:
-		wepon52.hide()
+		wepon53.hide()
 	if Global.gun6 == 31:
 		wepon63.show()
 	else:
 		wepon63.hide()
+func sell(arg):
+	if arg == 1:
+		if Global.gun1 != 0:
+			if Global.gun1==21:
+				Global.coin+=45
+			if Global.gun1==31:
+				Global.coin+=35
+			if Global.gun1==11:
+				Global.coin+=20
+			Global.gun1 = 0

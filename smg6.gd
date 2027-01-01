@@ -21,7 +21,7 @@ func shoot():
 		bala.global_position = spawn.global_position
 		bala.global_rotation = spawn.global_rotation
 		sound_tiro.play()
-		await get_tree().create_timer((float(Global.cooldawn)/cooldawn*0.5)).timeout
+		await get_tree().create_timer((float(Global.cooldawn)/cooldawn)).timeout
 		can = true
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
